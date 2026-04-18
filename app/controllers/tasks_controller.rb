@@ -8,6 +8,17 @@ class TasksController < ApplicationController
   end
 
   def create
+
+    #name = task_params[:name]
+    #limit = task_params[:limit]
+    #status = task_params[:status]
+    #priority = task_params[:priority]
+
+    if Task.create(task_params)
+      render json: {res: "ok"}
+    else
+      render json: {res: "ng"}
+    end
   end
 
   def update
@@ -15,4 +26,11 @@ class TasksController < ApplicationController
 
   def destroy
   end
+
+  private
+
+  def task_params
+    params.require(:task).permit(:name, :limit, :status, :priority)
+  end
+
 end
