@@ -24,6 +24,11 @@ class TasksController < ApplicationController
   end
 
   def destroy
+    if Task.find(params[:id]).destroy
+      render json: {res: "destroy_ok"}
+    else
+      render json: {res: "destroy_ng"}
+    end
   end
 
   private
