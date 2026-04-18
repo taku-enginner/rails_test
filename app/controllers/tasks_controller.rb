@@ -8,20 +8,19 @@ class TasksController < ApplicationController
   end
 
   def create
-
-    #name = task_params[:name]
-    #limit = task_params[:limit]
-    #status = task_params[:status]
-    #priority = task_params[:priority]
-
     if Task.create(task_params)
-      render json: {res: "ok"}
+      render json: {res: "create_ok"}
     else
-      render json: {res: "ng"}
+      render json: {res: "create_ng"}
     end
   end
 
   def update
+    if Task.find(params[:id]).update(task_params)
+      render json: {res: "update_ok"}
+    else
+      render json: {res: "update_ng"}
+    end
   end
 
   def destroy
