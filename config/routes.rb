@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  get "comments/index"
+  get "comments/show"
+  post "comments/create"
+  post "comments/update"
+  post "comments/destroy"
   get "users/index"
   post "users/create"
   post "users/destroy"

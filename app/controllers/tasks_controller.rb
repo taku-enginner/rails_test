@@ -4,7 +4,7 @@ class TasksController < ApplicationController
   end
 
   def show
-    render json: Task.find(params[:id].to_i)
+    render json: Task.find(params[:id])
   end
 
   def create
